@@ -1,10 +1,5 @@
-import {
-  IsByteLength,
-  IsEmail,
-  IsOptional,
-  IsString,
-  MinLength,
-} from 'class-validator';
+import { IsEmail, IsOptional, IsString, MinLength } from 'class-validator';
+import { CabeNoBcrypt } from '../cabe-no-bcrypt';
 
 export class UpdateUserDto {
   @IsOptional()
@@ -19,6 +14,6 @@ export class UpdateUserDto {
   @IsOptional()
   @IsString()
   @MinLength(8)
-  @IsByteLength(0, 72) // limite do bcrypt: o excedente seria ignorado
+  @CabeNoBcrypt()
   password?: string;
 }

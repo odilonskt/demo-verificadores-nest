@@ -98,4 +98,11 @@ describe('Autenticação (e2e)', () => {
       .send({ email: ana.email, password: `${password}x` })
       .expect(400);
   });
+
+  it('login com caractere UTF-16 solto na senha é recusado sem erro interno', async () => {
+    await request(app.getHttpServer())
+      .post('/auth/login')
+      .send({ email: ana.email, password: '\ud800aaaaaaaa' })
+      .expect(401);
+  });
 });

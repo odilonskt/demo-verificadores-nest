@@ -1,10 +1,11 @@
-import { IsByteLength, IsEmail, IsString } from 'class-validator';
+import { IsEmail, IsString } from 'class-validator';
+import { CabeNoBcrypt } from '../../users/cabe-no-bcrypt';
 
 export class LoginDto {
   @IsEmail()
   email!: string;
 
   @IsString()
-  @IsByteLength(0, 72) // sem isto, senha de 72 bytes + sufixo passaria
+  @CabeNoBcrypt() // sem isto, senha de 72 bytes + sufixo passaria
   password!: string;
 }

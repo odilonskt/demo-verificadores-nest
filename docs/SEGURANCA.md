@@ -24,7 +24,8 @@ spec marca como pendente.
 **Hash de senha.** `bcrypt.hash(senha, 12)` no `UsersService`; comparação com
 `bcrypt.compare`. Usamos `bcryptjs` (JS puro, sem módulo nativo) para o
 `npm ci` não quebrar entre versões de Node. Nunca registre senha em log.
-O bcrypt ignora o que passa de 72 bytes, então os DTOs recusam senha maior.
+O bcrypt ignora o que passa de 72 bytes, então os DTOs recusam senha maior com
+400, inclusive no login (exceção à regra 2, igual para qualquer e-mail).
 No login, e-mail inexistente também compara com um hash fictício, para o tempo
 de resposta não revelar quais contas existem.
 

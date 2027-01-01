@@ -23,5 +23,11 @@ Functions    : 100% ( 33/33 )
 Lines        : 100% ( 102/102 )
 ```
 
+## Correção após a revisão do PR
+
+RED: `login com caractere UTF-16 solto na senha é recusado sem erro interno`
+(`expected 401, got 500`, `URIError: URI malformed` vindo do `@IsByteLength`).
+GREEN: validador `CabeNoBcrypt` com `Buffer.byteLength`; 46/46 testes, branches 81,42%.
+
 `npm run verify`: lint, typecheck, build e test:cov passam; `npm run audit` falha
 (`cross-spawn` crítica, `js-yaml` alta; o lockfile não mudou neste PR).
