@@ -6,7 +6,7 @@ import { UpdateUserDto } from './dto/update-user.dto';
 import { User } from './user.entity';
 import { UsersRepository } from './users.repository';
 
-const BCRYPT_ROUNDS = 10;
+export const BCRYPT_ROUNDS = 12;
 
 @Injectable()
 export class UsersService {
