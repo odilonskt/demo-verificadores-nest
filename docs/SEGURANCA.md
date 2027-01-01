@@ -10,12 +10,12 @@ pendente** (ver [`specs/`](./specs/)).
 | 2 | Login recusado devolve **sempre** 401 `Credenciais inválidas`, para e-mail inexistente e para senha errada | em vigor (critério 6) |
 | 3 | `JWT_SECRET` vem do ambiente; o fallback fixo é só para desenvolvimento local | em vigor (critério 5) |
 | 4 | Todas as rotas de `/users` exigem token válido (401 sem ele) | em vigor (critério 4) |
-| 5 | Nenhuma resposta inclui `password` nem `passwordHash` | exigido pela spec (cenário pendente) |
+| 5 | Nenhuma resposta inclui `password` nem `passwordHash` | em vigor (`test/bdd/`) |
 | 6 | Só o dono da conta apaga a própria conta (403 para outra pessoa) | exigido pela spec (cenário pendente) |
 | 7 | Cadastro com e-mail já existente é recusado com 409 | exigido pela spec (cenário pendente) |
 | 8 | `PATCH /users/:id` também deveria recusar edição da conta alheia | candidato a cenário futuro (ver "Fora de escopo" da spec) |
 
-Para as regras 5, 6 e 7, o caminho é o ciclo BDD (skill `bdd-para-teste`):
+Para as regras 6 e 7, o caminho é o ciclo BDD (skill `bdd-para-teste`):
 teste vermelho primeiro, implementação depois. Não trate como pronto o que a
 spec marca como pendente.
 

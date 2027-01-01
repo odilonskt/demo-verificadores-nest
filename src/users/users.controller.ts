@@ -12,8 +12,9 @@ import {
 import { JwtAuthGuard } from '../auth/jwt-auth.guard';
 import type { AuthenticatedRequest } from '../auth/authenticated-request';
 import { UpdateUserDto } from './dto/update-user.dto';
-import { User } from './user.entity';
 import { UsersService } from './users.service';
+import { usuarioPublico } from './usuario-publico';
+import type { UsuarioPublico } from './usuario-publico';
 
 @UseGuards(JwtAuthGuard)
 @Controller('users')
@@ -21,23 +22,26 @@ export class UsersController {
   constructor(private readonly usersService: UsersService) {}
 
   @Get()
-  findAll(): User[] {
-    return this.usersService.findAll();
+  findAll(): UsuarioPublico[] {
+    return this.usersService.findAll().map(usuarioPublico);
   }
 
   @Get('me')
-  me(@Req() req: AuthenticatedRequest): User {
-    return this.usersService.findOne(req.user.id);
+  me(@Req() req: AuthenticatedRequest): UsuarioPublico {
+    return usuarioPublico(this.usersService.findOne(req.user.id));
   }
 
   @Get(':id')
-  findOne(@Param('id') id: string): User {
-    return this.usersService.findOne(id);
+  findOne(@Param('id') id: string): UsuarioPublico {
+    return usuarioPublico(this.usersService.findOne(id));
   }
 
   @Patch(':id')
-  update(@Param('id') id: string, @Body() dto: UpdateUserDto): Promise<User> {
-    return this.usersService.update(id, dto);
+  async update(
+    @Param('id') id: string,
+    @Body() dto: UpdateUserDto,
+  ): Promise<UsuarioPublico> {
+    return usuarioPublico(await this.usersService.update(id, dto));
   }
 
   @Delete(':id')

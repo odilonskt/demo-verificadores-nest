@@ -37,7 +37,7 @@ validada na borda (`ValidationPipe` com `whitelist` e `forbidNonWhitelisted`).
 | 5 | Opcional | Onde o `JWT_SECRET` estiver definido no ambiente, o sistema deve usá-lo para assinar e validar tokens. |
 | 6 | Indesejado | Se o e-mail ou a senha do login estiverem errados, então o sistema deve responder 401 com a mesma mensagem "Credenciais inválidas". |
 | 7 | Indesejado | Se o e-mail do cadastro já existir, então o sistema deve recusar com 409. **(pendente)** |
-| 8 | Ubíquo | O sistema não deve incluir `password` nem `passwordHash` em nenhuma resposta. **(pendente)** |
+| 8 | Ubíquo | O sistema não deve incluir `password` nem `passwordHash` em nenhuma resposta. |
 | 9 | Indesejado | Se um usuário tentar apagar a conta de outra pessoa, então o sistema deve responder 403 e manter a conta. **(pendente)** |
 
 ## Cenários (BDD) — já implementados e testados
