@@ -104,4 +104,14 @@ describe('UsersService', () => {
   it('lança NotFoundException ao remover id inexistente', () => {
     expect(() => service.remove('nao-existe')).toThrow(NotFoundException);
   });
+
+  it('grava o hash com custo 12 no cadastro e na troca de senha', async () => {
+    const ana = await service.create(dadosAna);
+    expect(ana.passwordHash).toMatch(/^\$2[aby]\$12\$/);
+
+    const atualizado = await service.update(ana.id, {
+      password: 'outra-senha-123',
+    });
+    expect(atualizado.passwordHash).toMatch(/^\$2[aby]\$12\$/);
+  });
 });

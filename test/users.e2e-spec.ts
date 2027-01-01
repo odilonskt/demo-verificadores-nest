@@ -137,4 +137,14 @@ describe('Usuários (e2e)', () => {
       .set('Authorization', `Bearer ${bruno.token}`)
       .expect(404);
   });
+
+  it('trocar a senha por uma acima de 72 bytes é recusado', async () => {
+    const ana = await cadastrarELogar(app, 'Ana', 'ana@pda.org');
+
+    await request(app.getHttpServer())
+      .patch(`/users/${ana.id}`)
+      .set('Authorization', `Bearer ${ana.token}`)
+      .send({ password: 'a'.repeat(73) })
+      .expect(400);
+  });
 });

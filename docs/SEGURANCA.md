@@ -6,7 +6,7 @@ pendente** (ver [`specs/`](./specs/)).
 
 | # | Regra | Estado |
 |---|---|---|
-| 1 | Senha só como hash `bcryptjs` (custo 10), nunca em texto puro | em vigor (critério 1 da spec) |
+| 1 | Senha só como hash `bcryptjs` (custo 12), nunca em texto puro; no máximo 72 bytes | em vigor (critério 1 da spec) |
 | 2 | Login recusado devolve **sempre** 401 `Credenciais inválidas`, para e-mail inexistente e para senha errada | em vigor (critério 6) |
 | 3 | `JWT_SECRET` vem do ambiente; o fallback fixo é só para desenvolvimento local | em vigor (critério 5) |
 | 4 | Todas as rotas de `/users` exigem token válido (401 sem ele) | em vigor (critério 4) |
@@ -21,9 +21,13 @@ spec marca como pendente.
 
 ## Detalhes por regra
 
-**Hash de senha.** `bcrypt.hash(senha, 10)` no `UsersService`; comparação com
+**Hash de senha.** `bcrypt.hash(senha, 12)` no `UsersService`; comparação com
 `bcrypt.compare`. Usamos `bcryptjs` (JS puro, sem módulo nativo) para o
 `npm ci` não quebrar entre versões de Node. Nunca registre senha em log.
+O bcrypt ignora o que passa de 72 bytes, então os DTOs recusam senha maior com
+400, inclusive no login (exceção à regra 2, igual para qualquer e-mail).
+No login, e-mail inexistente também compara com um hash fictício, para o tempo
+de resposta não revelar quais contas existem.
 
 **Mensagem genérica de login.** Não diga "e-mail não encontrado" nem "senha
 incorreta": quem erra recebe a mesma resposta, para a API não servir de
