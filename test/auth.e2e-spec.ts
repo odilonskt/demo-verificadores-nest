@@ -77,4 +77,25 @@ describe('Autenticação (e2e)', () => {
       .send({ ...ana, password: '1234567' })
       .expect(400);
   });
+
+  // bcrypt ignora tudo depois de 72 bytes; 'ç' ocupa 2 bytes.
+  it('cadastro com senha acima de 72 bytes é recusado', async () => {
+    await request(app.getHttpServer())
+      .post('/auth/register')
+      .send({ ...ana, password: 'ç'.repeat(37) })
+      .expect(400);
+  });
+
+  it('login com senha de 72 bytes mais um sufixo é recusado', async () => {
+    const password = 'a'.repeat(72);
+    await request(app.getHttpServer())
+      .post('/auth/register')
+      .send({ ...ana, password })
+      .expect(201);
+
+    await request(app.getHttpServer())
+      .post('/auth/login')
+      .send({ email: ana.email, password: `${password}x` })
+      .expect(400);
+  });
 });

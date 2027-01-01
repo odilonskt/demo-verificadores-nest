@@ -1,8 +1,16 @@
 import { UnauthorizedException } from '@nestjs/common';
 import { JwtService } from '@nestjs/jwt';
+import * as bcrypt from 'bcryptjs';
 import { UsersRepository } from '../users/users.repository';
 import { UsersService } from '../users/users.service';
 import { AuthService } from './auth.service';
+
+// compare real, só observado: o export do bcryptjs não aceita jest.spyOn.
+jest.mock('bcryptjs', () => {
+  const real = jest.requireActual<typeof bcrypt>('bcryptjs');
+  const compare = (senha: string, hash: string) => real.compare(senha, hash);
+  return { ...real, compare: jest.fn(compare) };
+});
 
 describe('AuthService', () => {
   let service: AuthService;
@@ -63,5 +71,20 @@ describe('AuthService', () => {
     await expect(
       service.login({ email: 'ninguem@pda.org', password: 'senha12345' }),
     ).rejects.toThrow(new UnauthorizedException('Credenciais inválidas'));
+  });
+
+  it('e-mail inexistente também compara com um hash de custo 12', async () => {
+    const compare = jest.mocked(bcrypt.compare);
+    compare.mockClear();
+
+    await expect(
+      service.login({ email: 'ninguem@pda.org', password: 'senha12345' }),
+    ).rejects.toThrow(UnauthorizedException);
+
+    expect(compare).toHaveBeenCalledTimes(1);
+    expect(compare).toHaveBeenCalledWith(
+      'senha12345',
+      expect.stringMatching(/^\$2[aby]\$12\$/),
+    );
   });
 });
